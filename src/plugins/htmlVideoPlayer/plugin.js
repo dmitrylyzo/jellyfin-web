@@ -1111,7 +1111,10 @@ export class HtmlVideoPlayer {
 
             loading.hide();
 
-            seekOnPlaybackStart(this, elem, this._currentPlayOptions.playerStartPositionTicks);
+            const transcodingOffsetTicks = this._currentPlayOptions.transcodingOffsetTicks || 0;
+            const playerStartPositionTicks = this._currentPlayOptions.playerStartPositionTicks - transcodingOffsetTicks;
+
+            seekOnPlaybackStart(this, elem, playerStartPositionTicks);
 
             waitVideoReady(elem).then(() => {
                 if (this.#currentAssRenderer) {
