@@ -1110,7 +1110,10 @@ export class HtmlVideoPlayer {
 
             loading.hide();
 
-            seekOnPlaybackStart(this, e.target, this._currentPlayOptions.playerStartPositionTicks, () => {
+            const transcodingOffsetTicks = this._currentPlayOptions.transcodingOffsetTicks || 0;
+            const playerStartPositionTicks = this._currentPlayOptions.playerStartPositionTicks - transcodingOffsetTicks;
+
+            seekOnPlaybackStart(this, e.target, playerStartPositionTicks, () => {
                 if (this.#currentAssRenderer) {
                     this.#currentAssRenderer.timeOffset = getSubtitleTimeOffset(this._currentPlayOptions, this.#currentTrackOffset);
                     this.#currentAssRenderer.resize();
