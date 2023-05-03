@@ -919,6 +919,30 @@ export default function (options) {
         });
     });
 
+    if (canPlayMkv && !browser.tizen && options.enableMkvProgressive !== false) {
+        profile.TranscodingProfiles.push({
+            Container: 'mkv',
+            Type: 'Video',
+            AudioCodec: videoAudioCodecs.join(','),
+            VideoCodec: mp4VideoCodecs.join(','),
+            Context: 'Streaming',
+            MaxAudioChannels: physicalAudioChannels.toString(),
+            CopyTimestamps: true
+        });
+    }
+
+    if (canPlayMkv) {
+        profile.TranscodingProfiles.push({
+            Container: 'mkv',
+            Type: 'Video',
+            AudioCodec: videoAudioCodecs.join(','),
+            VideoCodec: mp4VideoCodecs.join(','),
+            Context: 'Static',
+            MaxAudioChannels: physicalAudioChannels.toString(),
+            CopyTimestamps: true
+        });
+    }
+
     if (canPlayHls() && options.enableHls !== false) {
         const enableLimitedSegmentLength = userSettings.limitSegmentLength();
         if (hlsInFmp4VideoCodecs.length && hlsInFmp4VideoAudioCodecs.length && enableFmp4Hls) {
@@ -969,6 +993,28 @@ export default function (options) {
             });
         }
     }
+
+    // Progressive mp4 transcoding
+    if (mp4VideoCodecs.length && videoAudioCodecs.length) {
+        profile.TranscodingProfiles.push({
+            Container: 'mp4',
+            Type: 'Video',
+            AudioCodec: videoAudioCodecs.join(','),
+            VideoCodec: mp4VideoCodecs.join(','),
+            Context: 'Streaming',
+            Protocol: 'http',
+            MaxAudioChannels: physicalAudioChannels.toString()
+        });
+    }
+
+    profile.TranscodingProfiles.push({
+        Container: 'mp4',
+        Type: 'Video',
+        AudioCodec: videoAudioCodecs.join(','),
+        VideoCodec: 'h264',
+        Context: 'Static',
+        Protocol: 'http'
+    });
 
     profile.ContainerProfiles = [];
 
