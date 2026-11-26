@@ -134,6 +134,7 @@ function setCurrentTimeIfNeeded(element, seconds) {
 
 export function seekOnPlaybackStart(instance, element, ticks) {
     const seconds = (ticks || 0) / 10000000;
+    console.debug('seekOnPlaybackStart', seconds);
 
     if (seconds) {
         // Appending #t=xxx to the query string doesn't seem to work with HLS
@@ -141,11 +142,14 @@ export function seekOnPlaybackStart(instance, element, ticks) {
 
         if (element.duration >= seconds) {
             // media is ready, seek immediately
+            console.debug('media is ready, seek immediately');
             setCurrentTimeIfNeeded(element, seconds);
         } else {
             // update video player position when media is ready to be sought
+            console.debug('update video player position when media is ready to be sought');
             const events = ['durationchange', 'loadeddata', 'play', 'loadedmetadata'];
             const onMediaChange = function(e) {
+                console.debug(e.type, 'currentTime:', element.currentTime, 'duration:', element.duration, 'seconds:', seconds);
                 if (element.duration >= seconds) {
                     events.forEach(name => {
                         element.removeEventListener(name, onMediaChange);
