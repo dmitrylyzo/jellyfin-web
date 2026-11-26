@@ -1114,6 +1114,7 @@ export class HtmlVideoPlayer {
             seekOnPlaybackStart(this, elem, this._currentPlayOptions.playerStartPositionTicks);
 
             waitVideoReady(elem).then(() => {
+                console.debug('onMediaReady');
                 if (this.#currentAssRenderer) {
                     this.#currentAssRenderer.timeOffset = getSubtitleTimeOffset(this._currentPlayOptions, this.#currentTrackOffset);
                     this.#currentAssRenderer.resize();
