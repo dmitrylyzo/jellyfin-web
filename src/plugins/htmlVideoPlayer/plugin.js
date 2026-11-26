@@ -661,6 +661,8 @@ export class HtmlVideoPlayer {
             return applySrc(elem, val, options).then(() => {
                 this.#currentSrc = val;
 
+                seekOnPlaybackStart(this, elem, options.playerStartPositionTicks);
+
                 return playWithPromise(elem, this.onError);
             });
         }
@@ -1111,7 +1113,7 @@ export class HtmlVideoPlayer {
 
             loading.hide();
 
-            seekOnPlaybackStart(this, elem, this._currentPlayOptions.playerStartPositionTicks);
+            //seekOnPlaybackStart(this, elem, this._currentPlayOptions.playerStartPositionTicks);
 
             waitVideoReady(elem).then(() => {
                 console.debug('onMediaReady');
