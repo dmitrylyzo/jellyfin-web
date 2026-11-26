@@ -182,18 +182,21 @@ export async function waitVideoReady(element) {
 
     if (element.videoWidth > 0) {
         // media is ready
+        console.debug('media is ready');
         return;
     }
 
     return new Promise(resolve => {
         const events = ['durationchange', 'loadeddata', 'play', 'loadedmetadata'];
 
-        const onMediaChange = () => {
+        const onMediaChange = (e) => {
+            console.debug(e.type, 'videoWidth:', element.videoWidth);
             if (element.videoWidth > 0) {
                 events.forEach(name => {
                     element.removeEventListener(name, onMediaChange);
                 });
 
+                console.debug(`media is ready on ${e.type} event`);
                 resolve();
             }
         };
