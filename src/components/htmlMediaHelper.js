@@ -134,6 +134,7 @@ function setCurrentTimeIfNeeded(element, seconds) {
 
 export function seekOnPlaybackStart(instance, element, ticks) {
     const seconds = (ticks || 0) / 10000000;
+    console.debug('seekOnPlaybackStart', seconds);
 
     if (seconds) {
         // Appending #t=xxx to the query string doesn't seem to work with HLS
