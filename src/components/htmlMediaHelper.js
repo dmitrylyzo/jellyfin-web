@@ -141,11 +141,14 @@ export function seekOnPlaybackStart(instance, element, ticks, onMediaReady) {
 
         if (element.duration >= seconds) {
             // media is ready, seek immediately
+            console.debug('media is ready, seek immediately');
             setCurrentTimeIfNeeded(element, seconds);
         } else {
             // update video player position when media is ready to be sought
+            console.debug('update video player position when media is ready to be sought');
             const events = ['durationchange', 'loadeddata', 'play', 'loadedmetadata'];
             const onMediaChange = function(e) {
+                console.debug(e.type, 'currentTime:', element.currentTime, 'duration:', element.duration, 'seconds:', seconds);
                 if (element.duration >= seconds) {
                     events.forEach(name => {
                         element.removeEventListener(name, onMediaChange);
@@ -173,16 +176,19 @@ export function seekOnPlaybackStart(instance, element, ticks, onMediaReady) {
         // So wait for the valid `videoWidth`.
 
         if (element.videoWidth > 0) {
+            console.debug('onMediaReady 1');
             onMediaReady();
         } else {
             const events = ['durationchange', 'loadeddata', 'play', 'loadedmetadata'];
 
-            const onMediaChange = () => {
+            const onMediaChange = (e) => {
+                console.debug(e.type, 'videoWidth:', element.videoWidth);
                 if (element.videoWidth > 0) {
                     events.forEach(name => {
                         element.removeEventListener(name, onMediaChange);
                     });
 
+                    console.debug('onMediaReady 2');
                     onMediaReady();
                 }
             };

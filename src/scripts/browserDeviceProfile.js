@@ -943,6 +943,8 @@ export default function (options) {
         });
     }
 
+    options.enableHls = false;
+
     if (canPlayHls() && options.enableHls !== false) {
         const enableLimitedSegmentLength = userSettings.limitSegmentLength();
         if (hlsInFmp4VideoCodecs.length && hlsInFmp4VideoAudioCodecs.length && enableFmp4Hls) {
